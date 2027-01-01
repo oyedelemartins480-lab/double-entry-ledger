@@ -95,6 +95,7 @@ class Ledger:
 
     def statement(self, account: str) -> list[dict]:
         """Every movement on an account with the balance after each one."""
+        self.balance(account)  # a mistyped name must not look like an empty account
         rows = self.db.execute("""
             SELECT t.created_at, t.reference, t.memo, e.amount, SUM(e.amount) OVER (ORDER BY e.id)
             FROM entries e JOIN transfers t ON t.id = e.transfer_id WHERE e.account = ? ORDER BY e.id""", (account,))

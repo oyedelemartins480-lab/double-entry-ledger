@@ -117,3 +117,8 @@ def test_twenty_connections_cannot_spend_the_same_money(books, tmp_path):
     assert results.count("ok") == 3 and len(results) == 20
     assert books.balance("ada") == 100
     books.audit()
+
+
+def test_statement_of_unknown_account_is_an_error(books):
+    with pytest.raises(LedgerError, match="unknown account"):
+        books.statement("nobody")
